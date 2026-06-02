@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tlias 智能学习辅助系统</title>
+  <style>
+    /* 页面整体样式 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* 顶部导航栏容器 */
+    .header {
+      background-color: #666;      /* 灰色背景 */
+      height: 60px;
+      display: flex;               /* 使用 flex 布局 */
+      justify-content: space-between; /* 两端对齐 */
+      align-items: center;         /* 垂直居中 */
+      padding: 0 20px;
+    }
+
+    /* 左侧标题样式 */
+    .header .title {
+      color: #fff;                 /* 白色文字 */
+      font-size: 20px;
+      font-weight: bold;
+      /* 将字体变为楷体 */
+      font-family:"楷体";
+    }
+
+    /* 右侧退出登录链接样式 */
+    .header .logout {
+      color: #fff;                 /* 白色文字 */
+      text-decoration: none;       /* 去除下划线 */
+      font-size: 14px;
+    }
+
+    .header .logout:hover {
+      color: #ccc;                 /* 鼠标悬停时变浅 */
+    }
+
+    .search-box {
+      background: #fff; padding: 20px; margin: 20px auto;
+      max-width: 1200px; border-radius: 8px;
+      display: flex; gap: 15px; align-items: flex-end;
+    }
+    
+    .field { display: flex; flex-direction: column; flex: 1; }
+    .field label { font-size: 14px; color: #606266; margin-bottom: 8px; }
+    .field input, .field select {
+      height: 36px; border: 1px solid #dcdfe6;
+      border-radius: 4px; padding: 0 12px; outline: none;
+    }
+    
+    .btn { height: 36px; padding: 0 20px; border: none; border-radius: 4px; cursor: pointer; }
+    .btn-search { background: #409eff; color: #fff; }
+    .btn-clear { background: #fff; color: #606266; border: 1px solid #dcdfe6; }
+  
+      /* 表格容器 */
+.table-container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 表格标题 */
+.table-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #303133;
+  margin-bottom: 15px;
+  padding-left: 10px;
+  border-left: 4px solid #409eff;
+}
+
+/* 表格样式 */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ebeef5;
+}
+
+.data-table th {
+  background-color: #f5f7fa;
+  color: #606266;
+  font-weight: 600;
+}
+
+.data-table tr:hover {
+  background-color: #f5f7fa;
+}
+
+/* 头像样式 */
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e4e7ed;
+}
+
+/* 操作按钮 */
+.btn-edit {
+  background: #409eff;
+  color: #fff;
+  padding: 5px 12px;
+  margin-right: 8px;
+}
+
+.btn-delete {
+  background: #f56c6c;
+  color: #fff;
+  padding: 5px 12px;
+}
+
+.btn-edit:hover {
+  background: #66b1ff;
+}
+
+.btn-delete:hover {
+  background: #f78989;
+}
+    
+    /* 页脚样式 */
+.footer {
+  background-color: #666;
+  color: #fff;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 40px;
+}
+
+.footer .company-name {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.footer .copyright {
+  font-size: 14px;
+  color: #ccc;
+}
+  </style>
+</head>
+<body>
+  <div id="app">
+  <!-- 顶部导航栏 -->
+  <div class="header">
+    <div class="title">Tlias 智能学习辅助系统</div>
+    <a href="#" class="logout">退出登录</a>
+  </div>
+  <!-- 搜索窗口 -->
+   <form class="search-box" @submit.prevent>
+    <div class="field">
+      <label>姓名</label>
+      <input type="text" name="name" placeholder="请输入姓名" v-model="searchForm.name">
+    </div>
+    <div class="field">
+      <label>性别</label>
+      <select name="gender" v-model="searchForm.gender">
+        <option value="">全部</option>
+        <option value="1">男</option>
+        <option value="2">女</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>职位</label>
+      <select name="position" v-model="searchForm.job">
+        <option value="">全部</option>
+        <option value="1">班主任</option>
+        <option value="2">讲师</option>
+        <option value="3">学生主管</option>
+        <option value="4">校长</option>
+      </select>
+    </div>
+    <div class="field" style="flex:0;">
+      <button type="submit" class="btn btn-search" v-on:click="search">查询</button>
+      <button type="button"  v-on:click="clear" >清空</button>
+    </div>
+  </form>
+  <!-- 表格展示区 -->
+<div class="table-container" >
+  <div class="table-title">学员信息列表</div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>序号</th>
+        <th>姓名</th>
+        <th>性别</th>
+        <th>头像</th>
+        <th>职位</th>
+        <th>入职日期</th>
+        <th>最后操作时间</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr v-for="(e, index) in empList" :key="e.id">
+        <td>{{index + 1}}</td>
+        <td>{{e.name}}</td>
+        <td>{{e.gender == '1' ? '男':'女'}}</td>
+        <td><img v-bind:src="e.image" :alt="e.name" class="avatar"></td>
+        <td>
+          <span v-if="e.job == 1">班主任</span>
+          <span v-else-if="e.job == 2">讲师</span>
+          <span v-else-if="e.job == 3">学生主管</span>
+          <span v-else-if="e.job == 4">校长</span>
+          <span v-else>其他</span>
+        </td>
+        <td>{{e.entrydate}}</td>
+        <td>{{e.updatetime}}</td>
+        <td>
+          <button class="btn btn-edit">编辑</button>
+          <button class="btn btn-delete">删除</button>
+        </td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+</div>
+<script src="js/axios.js"></script>
+<script type="module">
+  import { createApp, ref } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js'
+  createApp({
+    data(){
+      return{
+        searchForm:{
+          name:'',
+          gender:'',
+          job:''
+        },
+        empList:[]
+      } 
+    },
+    methods: {
+      // search的异步实现
+      search(){
+        axios.get(`https://web-server.itheima.net/emps/list?name=${this.searchForm.name}&gender=${this.searchForm.gender}&job=${this.searchForm.job}`).then((result) => {
+          this.empList = result.data.data
+        })
+      },
+      clear(){
+        this.searchForm = {
+          name:'',
+          gender:'',
+          job:''
+        }
+        this.search()
+      }
+    },
+  }).mount('#app')
+</script>
+<!-- 页脚版权声明 -->
+<div class="footer">
+  <div class="company-name">小豌豆 hardly 有限公司</div>
+  <div class="copyright">版权所有 Copyright 2006-2026 All Rights Reserved</div>
+</div>
+</body>
+</html>

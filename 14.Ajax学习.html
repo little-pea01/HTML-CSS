@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajax学习</title>
+</head>
+<body>
+  <input type="button" value="Get"  id="btnGet">
+  <input type="button" value="Post" id="btnPost">
+
+  <script src="js/axios.js"></script>
+  <script>
+    document.querySelector('#btnGet').addEventListener('click',() => {
+      axios.get('https://mock.apifox.cn/m1/3083103-0-default/emps/list').then((result) =>{
+        console.log(result.data)
+      }).catch((err) => {
+        console.log(err)
+      });
+    })
+
+    document.querySelector('#btnPost').addEventListener('click',() => {
+      axios.post('https://mock.apifox.cn/m1/3083103-0-default/emps/update','id=1').then((result) =>{
+        console.log(result.data)
+      }).catch((err) => {
+        console.log(err)
+      })
+    })
+
+  </script>
+</body>
+</html>

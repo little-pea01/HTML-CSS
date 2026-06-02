@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自定义变量</title>
+</head>
+<body>
+  <script>
+    let user = {
+      name:"小豌豆",
+      age:19,
+      gender:'男',
+      study(){
+        alert(this.name + "学习Js")
+      }
+    }
+    alert(JSON.stringify(user))
+
+    let userJson = '{"name":"小豌豆","age":19,"gender":"男"}'
+    alert(JSON.parse(userJson).name)
+
+  </script>
+</body>
+</html>
